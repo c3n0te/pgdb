@@ -2,4 +2,6 @@ FROM docker.io/pgvector/pgvector:pg17-bookworm
 #ADD config/pg_hba.conf /var/lib/postgresql/data/
 #ADD config/pg_ident.conf /var/lib/postgresql/data/
 #ADD config/postgresql.conf /var/lib/postgresql/data/
+COPY pgjwt--0.2.0.sql /usr/share/postgresql/17/extension
+COPY pgjwt.control /usr/share/postgresql/17/extension
 COPY ./migrations/init.sql /docker-entrypoint-initdb.d/
